@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>邻里互助时间银行</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">⏱️</span>
+          <span class="logo-text">邻里互助时间银行</span>
+        </div>
+        <nav class="nav">
+          <router-link to="/" exact-active-class="active" class="nav-link">
+            <span>🏠</span> 求助广场
+          </router-link>
+          <router-link to="/profile" active-class="active" class="nav-link">
+            <span>👤</span> 个人中心
+          </router-link>
+        </nav>
+      </div>
+    </header>
+    
+    <main class="main">
+      <router-view></router-view>
+    </main>
+
+    <div v-if="toast.show" class="toast" :class="toast.type">
+      {{ toast.message }}
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
